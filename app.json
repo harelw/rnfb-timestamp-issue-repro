@@ -1,0 +1,31 @@
+{
+  "expo": {
+    "name": "RNFB Timestamp Repro",
+    "slug": "rnfb-timestamp-repro",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "ios": {
+      "bundleIdentifier": "com.bevelmade.bevel.dev",
+      "supportsTablet": true,
+      "googleServicesFile": "./GoogleService-Info.plist"
+    },
+    "android": {
+      "package": "com.bevelmade.bevel.dev",
+      "googleServicesFile": "./google-services.json"
+    },
+    "plugins": [
+      "@react-native-firebase/app",
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "useFrameworks": "static",
+            "forceStaticLinking": ["RNFBApp", "RNFBFirestore"]
+          }
+        }
+      ]
+    ]
+  }
+}

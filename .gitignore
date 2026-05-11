@@ -1,0 +1,19 @@
+node_modules/
+ios/
+android/
+.expo/
+*.log
+.DS_Store
+
+# Firestore emulator artifacts
+.firebase/
+firebase-debug.log
+firestore-debug.log
+
+# Firebase project configs — do not commit. See README for setup.
+# Firebase iOS SDK validates GOOGLE_APP_ID against the bundle id at startup
+# with an internal hash check, so a real plist from any Firebase project
+# is required even when all actual traffic goes through the emulator.
+GoogleService-Info.plist
+google-services.json
+.firebaserc

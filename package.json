@@ -1,0 +1,27 @@
+{
+  "name": "rnfb-timestamp-issue-repro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minimal repro for @react-native-firebase/firestore v24: snapshot.data({ serverTimestamps: 'estimate' }) inside withConverter.fromFirestore still returns null for pending serverTimestamp() sentinels.",
+  "main": "expo/AppEntry",
+  "scripts": {
+    "start": "expo start --dev-client",
+    "ios": "expo run:ios",
+    "android": "expo run:android",
+    "prebuild": "expo prebuild --clean",
+    "emulators": "firebase emulators:start --only firestore"
+  },
+  "dependencies": {
+    "@react-native-firebase/app": "^24.0.0",
+    "@react-native-firebase/firestore": "^24.0.0",
+    "expo": "~55.0.17",
+    "expo-build-properties": "~55.0.13",
+    "react": "19.2.0",
+    "react-native": "0.83.6"
+  },
+  "devDependencies": {
+    "@types/react": "~19.2.14",
+    "firebase-tools": "^14.0.0",
+    "typescript": "~5.9.3"
+  }
+}
