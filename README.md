@@ -39,26 +39,35 @@ returning a Timestamp-like value. So both `createdAt` and `updatedAt` should be
 
 ## Observed behavior
 
-The first emission (`hasPendingWrites: true`, before the server has acked the write) returns
-`null` for both timestamp fields despite `'estimate'` being explicitly set. The subsequent
-settled emission (`hasPendingWrites: false`) returns real `Timestamp` values. Example:
+Every emission with `hasPendingWrites: true` returns `null` for both timestamp fields despite
+`'estimate'` being explicitly passed to `data()`. Only the settled (`hasPendingWrites: false`)
+emission returns real `Timestamp` values. Example output:
 
 ```
 Doc id: <some-id>
-Emissions: 2
+Emissions: 3
 
-[0] exists=true  hasPendingWrites=true  fromCache=true
+[0] exists=true  hasPendingWrites=true   fromCache=true
      createdAt: null
      updatedAt: null
 
-[1] exists=true  hasPendingWrites=false  fromCache=false
+[1] exists=true  hasPendingWrites=true   fromCache=false
+     createdAt: null
+     updatedAt: null
+
+[2] exists=true  hasPendingWrites=false  fromCache=false
      createdAt: Timestamp(2026-05-11T19:17:03.498Z)
      updatedAt: Timestamp(2026-05-11T19:17:03.498Z)
 ```
 
-The bug is specifically the local-pending-write emission returning `null` instead of the
-client-clock estimate. Code that runs schema validation or any downstream `.toMillis()` on
-the converter output crashes on this first emission.
+Two pending emissions, not just one — `fromCache=true` (local-write echo) followed by
+`fromCache=false` (network round-trip frame still in pending state). Both return `null`. The
+bug therefore isn't simply "the local cache returns null before the network frame arrives" —
+even after the snapshot has been refreshed from network, the pending-write phase bypasses the
+`'estimate'` substitution.
+
+Code that runs schema validation or any downstream `.toMillis()` on the converter output
+crashes on these pending emissions.
 
 ## Why this matters
 
